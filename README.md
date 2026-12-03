@@ -28,4 +28,4 @@ The judge weighs, in order: (1) reads as a genuine patch note for Planet Earth v
 python3 main.py
 ```
 
-`main.py` (Python 3.13, standard library only) writes the note to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`), checking the 1–180 character, single-line gate first. The output is a fixed string, so repeated runs are byte-identical.
+`main.py` (Python 3.13, standard library only) writes the note to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`), creating the output directory first and checking the 1–180 character, single-line, non-blank gate before writing. After writing it reads the file back as bytes and verifies an exact match — same bytes, no newline — before reporting success. The output is a fixed string, so repeated runs are byte-identical.
